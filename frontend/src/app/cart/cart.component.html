@@ -1,0 +1,30 @@
+<h2>🛒 Your Cart</h2>
+
+
+<ul *ngIf="cartItems && cartItems.length > 0; else emptyCart" class="list-group mb-3">
+  <li *ngFor="let item of cartItems" class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ item.name || 'Unnamed Product' }}</strong>
+      <p>Quantity: 
+        <button class="btn btn-sm btn-secondary" (click)="decreaseCartQuantity(item._id)">➖</button>
+        {{ item.quantity }}
+        <button class="btn btn-sm btn-secondary" (click)="increaseCartQuantity(item._id)">➕</button>
+      </p>
+      <p>Price: ₹{{ item.price || 'N/A' }}</p>
+    </div>
+    <span class="badge bg-primary rounded-pill">
+      ₹{{ item.price ? (item.quantity * item.price) : 'N/A' }}
+    </span>
+  </li>
+  <li class="list-group-item d-flex justify-content-between">
+    <strong>Total</strong>
+    <strong>₹{{ totalPrice || 'N/A' }}</strong>
+  </li>
+</ul>
+
+<ng-template #emptyCart>
+  <p>Your cart is empty! </p>
+</ng-template>
+<button *ngIf="cartItems.length > 0" class="btn btn-success mt-3" (click)="placeOrder()">
+   Place Order
+</button>

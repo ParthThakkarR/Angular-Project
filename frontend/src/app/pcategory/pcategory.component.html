@@ -1,0 +1,33 @@
+<h2 class="category-title">Products in {{ categoryName }}</h2>
+
+
+<div *ngIf="products.length === 0; else productList" class="no-products">
+  <p>No products available in this category.</p>
+</div>
+
+
+<ng-template #productList>
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="image-container">
+        <img *ngIf="product.images?.length > 0" [src]="product.images[0]" alt="{{ product.name }}" class="product-image">
+      </div>
+      <div class="product-details">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <p class="product-price">💰 Rs{{ product.price }}</p>
+        <p class="product-stock">📦 Stock: {{ product.stock }}</p>
+
+ 
+        <div class="quantity-controls">
+          <button (click)="quantities[product._id] = (quantities[product._id] > 1 ? quantities[product._id] - 1 : 1)">➖</button>
+          <span>{{ quantities[product._id] || 1 }}</span>
+          <button (click)="quantities[product._id] = (quantities[product._id] || 1) + 1">➕</button>
+        </div>
+
+    
+        <button class="btn btn-primary mt-2" (click)="addToCart(product)">🛒 Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</ng-template>

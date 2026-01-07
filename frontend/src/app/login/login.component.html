@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4 shadow">
+        <h2 class="text-center mb-4">{{ isLogin ? 'Login' : 'Sign Up' }}</h2>
+
+        <!-- Toggle Between Login & Signup -->
+        <div class="text-center mb-3">
+          <button class="btn btn-outline-primary" (click)="toggleForm()">
+            {{ isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login" }}
+          </button>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="alert alert-danger text-center">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Login Form -->
+        <form *ngIf="isLogin" (ngSubmit)="login()">
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="loginData.email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="loginData.password" name="password" class="form-control" required>
+          </div>
+          <button class="btn btn-primary w-100">Login</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form *ngIf="!isLogin" (ngSubmit)="signup()">
+          <div class="mb-3">
+            <label>First Name</label>
+            <input type="text" [(ngModel)]="signupData.firstName" name="firstName" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Last Name</label>
+            <input type="text" [(ngModel)]="signupData.lastName" name="lastName" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="signupData.email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="signupData.password" name="password" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" [(ngModel)]="signupData.phone" name="phone" class="form-control" required>
+          </div>
+          <button class="btn btn-success w-100">Sign Up</button>
+        </form>
+      </div>  
+    </div>
+  </div>
+</div>
+
+
+
+
